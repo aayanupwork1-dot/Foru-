@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>For you, my love</title>
+<meta name="claude:search" content="A small interactive love page made as a gift for a girlfriend having period pain. Tap the big heart for sweet messages, redeem comfort coupons, and follow a calming breathing circle. Soft pink, cozy and playful, like a digital love letter.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600&display=swap">
+<style>
+:root{--bg:#FFE9EF;--card:#FFFFFF;--ink:#5A1F3A;--soft:#9A4D6E;--pink:#FF5C8A;--peach:#FFC9A8;--line:#FFC2D4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2A1220;--card:#3C1A2E;--ink:#FFE3EC;--soft:#F5A9C4;--pink:#FF7DA3;--peach:#E9A383;--line:#6A2D4B}}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Nunito',system-ui,sans-serif;font-size:17px;line-height:1.6;text-align:center;overflow-x:hidden}
+main{max-width:480px;margin:0 auto;padding:28px 20px 56px}
+h1,h2,.btn{font-family:'Fredoka','Trebuchet MS',system-ui,sans-serif;font-weight:500}
+h1{font-size:2.3rem;line-height:1.15;margin:8px 0 6px}
+h2{font-size:1.45rem;margin:0 0 4px}
+p{margin:0}
+.sub{color:var(--soft)}
+.heart{display:block;margin:22px auto 14px;width:190px;height:190px;border:0;background:none;cursor:pointer;padding:0;animation:beat 1.6s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+.heart svg{width:100%;height:100%}
+.heart:active{transform:scale(.92)}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.08)}30%{transform:scale(1)}45%{transform:scale(1.05)}}
+#msg{min-height:92px;font-family:'Fredoka',system-ui,sans-serif;font-size:1.3rem;line-height:1.4;padding:0 6px;display:flex;align-items:center;justify-content:center}
+.count{font-size:.9rem;color:var(--soft);margin-top:6px}
+section{background:var(--card);border:2px solid var(--line);border-radius:26px;padding:22px 18px;margin-top:30px}
+.coupons{display:grid;gap:12px;margin-top:16px}
+.coupon{display:flex;align-items:center;gap:12px;text-align:left;width:100%;border:2px dashed var(--pink);background:var(--bg);color:var(--ink);border-radius:18px;padding:14px;font:inherit;cursor:pointer}
+.coupon b{font-family:'Fredoka',system-ui,sans-serif;font-weight:500;display:block;font-size:1.08rem}
+.coupon small{color:var(--soft);font-size:.9rem}
+.coupon .ic{font-size:1.9rem;flex:none}
+.coupon.used{opacity:.55;border-style:solid}
+.coupon.used b{text-decoration:line-through}
+.coupon .tag{margin-left:auto;font-size:.85rem;color:var(--pink);flex:none}
+.breath{position:relative;width:170px;height:170px;margin:18px auto 8px;display:grid;place-items:center}
+.orb{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--peach),var(--pink));transform:scale(.62);transition:transform 4s ease-in-out}
+.orb.in{transform:scale(1)}
+#bl{position:relative;font-family:'Fredoka',system-ui,sans-serif;font-size:1.2rem;color:#fff}
+.btn{background:var(--pink);color:#fff;border:0;border-radius:999px;padding:12px 26px;font-size:1.05rem;cursor:pointer}
+.btn:active{transform:scale(.96)}
+.tips{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px;text-align:left}
+.tips li{background:var(--bg);border-radius:14px;padding:10px 14px}
+footer{margin-top:34px;font-family:'Fredoka',system-ui,sans-serif;font-size:1.25rem}
+.fly{position:fixed;pointer-events:none;font-size:1.6rem;z-index:5;animation:fly 1.5s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--dx),-240px) scale(1.3);opacity:0}}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.heart{animation:none}.orb{transition:none}.fly{animation-duration:.01s}}
+</style>
+</head>
+<body>
+<main>
+<p class="sub">a little something for you</p>
+<h1>Hey, beautiful.</h1>
+<p class="sub">Today is for resting. Tap the heart.</p>
+
+<button class="heart" id="h" aria-label="Tap for a sweet message">
+<svg viewBox="0 0 100 90" aria-hidden="true"><path d="M50 84 C10 56 4 30 22 14 C36 3 48 12 50 24 C52 12 64 3 78 14 C96 30 90 56 50 84Z" fill="#FF5C8A"/><ellipse cx="30" cy="26" rx="9" ry="5" transform="rotate(-35 30 26)" fill="#FFB3C7"/></svg>
+</button>
+<div id="msg" aria-live="polite">Tap me. I have lots of love saved up.</div>
+<p class="count" id="ct"></p>
+
+<section>
+<h2>Your pain-day coupons</h2>
+<p class="sub">Tap one to use it. I’ll deliver, no excuses.</p>
+<div class="coupons" id="cp"></div>
+</section>
+
+<section>
+<h2>Breathe with me</h2>
+<p class="sub">Slow breaths help tight muscles let go.</p>
+<div class="breath"><div class="orb" id="orb"></div><span id="bl">Ready?</span></div>
+<button class="btn" id="bb">Start</button>
+<ul class="tips">
+<li>Warm bottle on your tummy</li>
+<li>Soft blanket and your cosiest clothes</li>
+<li>Warm tea, little sips</li>
+<li>Your favourite show, zero guilt</li>
+</ul>
+</section>
+
+<footer>You are loved, every single day. ♥</footer>
+</main>
+
+<script>
+(function(){
+var msgs=["You’re stronger than any cramp.","Rest. The world can wait for you.","I’m so lucky it’s you.","Your smile is my favourite thing.","Sending the biggest, warmest hug.","You’re doing great, even on the hard days.","Nothing is better than being with you.","Be gentle with yourself today. I’ll be gentle too.","Pain is temporary. My love isn’t.","You make everything brighter, even today.","Proud of you, always.","Come here. Hug time."];
+var n=0,m=document.getElementById('msg'),ct=document.getElementById('ct'),h=document.getElementById('h');
+var hearts=["♥","💖","💗","🌸","✨"];
+function burst(){var r=h.getBoundingClientRect();for(var i=0;i<9;i++){var s=document.createElement('span');s.className='fly';s.textContent=hearts[i%hearts.length];s.style.left=(r.left+r.width/2-10)+'px';s.style.top=(r.top+r.height/2)+'px';s.style.setProperty('--dx',((Math.random()-.5)*220)+'px');s.style.animationDelay=(i*40)+'ms';document.body.appendChild(s);setTimeout(function(x){x.remove()},1800,s)}}
+h.addEventListener('click',function(){m.textContent=msgs[n%msgs.length];n++;ct.textContent=n+' of '+msgs.length+' love notes';burst()});
+
+var items=[["🫖","Cup of tea","Made fresh, brought to you"],["🤗","Extra long hug","No time limit"],["🍫","Chocolate delivery","Your favourite, on demand"],["🎬","Movie night","You pick, I don’t complain"],["💆","Back rub","As long as you want"]];
+var cp=document.getElementById('cp'),used={};
+try{used=JSON.parse(localStorage.getItem('used')||'{}')}catch(e){}
+items.forEach(function(it,i){var b=document.createElement('button');b.className='coupon'+(used[i]?' used':'');
+b.innerHTML='<span class="ic" aria-hidden="true">'+it[0]+'</span><span><b>'+it[1]+'</b><small>'+it[2]+'</small></span><span class="tag">'+(used[i]?'Used':'Tap')+'</span>';
+b.addEventListener('click',function(){var u=b.classList.toggle('used');used[i]=u;b.querySelector('.tag').textContent=u?'Used':'Tap';try{localStorage.setItem('used',JSON.stringify(used))}catch(e){}});
+cp.appendChild(b)});
+
+var orb=document.getElementById('orb'),bl=document.getElementById('bl'),bb=document.getElementById('bb'),t=null,on=false;
+function cycle(){orb.classList.add('in');bl.textContent='Breathe in';setTimeout(function(){if(!on)return;bl.textContent='Hold';},4000);setTimeout(function(){if(!on)return;orb.classList.remove('in');bl.textContent='Breathe out';},5000)}
+bb.addEventListener('click',function(){if(on){on=false;clearInterval(t);orb.classList.remove('in');bl.textContent='Ready?';bb.textContent='Start';return}
+on=true;bb.textContent='Stop';cycle();t=setInterval(cycle,9000)});
+})();
+</script>
+</body>
+</html>
